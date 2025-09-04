@@ -1,10 +1,15 @@
-import ClientFetch from "./components/clientFetch";
-import ClientFetchSwr from "./components/ClientFetchSwr";
-import Hello from "./components/hello";
-import ServerFetch from "./components/serverFetch";
+import { getServerSession } from "next-auth";
+// import ClientFetch from "./components/clientFetch";
+// import ClientFetchSwr from "./components/ClientFetchSwr";
+// import Hello from "./components/hello";
+// import ServerFetch from "./components/serverFetch";
 import TailwindButton from "./components/tailwindButton";
+import { authOptions } from "./api/auth/[...nextauth]/route";
+import AuthButton from "./components/AuthButton";
 
-export default function Home() {
+export default async function Home() {
+const session = await getServerSession(authOptions)
+
   return (
    <>
    <div className="felx flex-col items-center justify-center h-screen bg-gray-100">
@@ -19,6 +24,14 @@ export default function Home() {
    {/* <ClientFetchSwr/> */}
    <br/>
    <TailwindButton/>
+   </div>
+
+   <div>
+    <main>
+      <h1>Next js is authentication</h1>
+      {session?<p>welcome,{session.user?.name}!</p>:<p>you are not logged in</p>}
+      <AuthButton/>
+    </main>
    </div>
    </>
   );
